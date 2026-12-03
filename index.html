@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163d32">
+  <title>دفتر فروش | خوراک تخمیری</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#overview"><span class="mark" aria-hidden="true">❧</span> دفتر فروش</a>
+    <nav aria-label="بخش‌های گزارش"><a href="#overview">نمای هفته</a><a href="#ledger">دفتر معاملات</a></nav>
+  </div>
+</header>
+<main class="wrap" id="overview">
+  <section class="banner">
+    <div><p class="eyebrow">خوراک تخمیری</p><h1>گزارش فروش هفتگی</h1><p class="sub">هفتهٔ تمرینی <span>·</span> شنبه تا جمعه</p></div>
+    <div class="rate"><small>نرخ هر کیلوگرم</small><strong>۲۰٬۰۰۰ <em>تومان</em></strong></div>
+  </section>
+  <section class="stats" aria-label="خلاصهٔ هفته">
+    <div><small>فروش کل</small><p><strong id="gross"></strong> تومان</p></div>
+    <div><small>دریافتی</small><p><strong id="paid"></strong> تومان</p></div>
+    <div><small>ماندهٔ وصول</small><p><strong id="due"></strong> تومان</p></div>
+    <div><small>وزن تحویلی</small><p><strong id="weight"></strong> کیلوگرم</p></div>
+  </section>
+  <div class="panels">
+    <section class="panel"><div class="panel-head"><h2>فروش روزانه</h2><small>میلیون تومان</small></div>
+      <div class="key"><span class="dot green"></span>دریافتی <span class="dot sand"></span>مانده</div>
+      <div id="chart" class="chart" role="list" aria-label="فروش و دریافتی به تفکیک روز"></div>
+    </section>
+    <section class="panel customers"><div class="panel-head"><h2>ماندهٔ مشتریان</h2><small>تومان</small></div><div id="balances"></div></section>
+  </div>
+  <section class="panel ledger" id="ledger">
+    <div class="panel-head"><div><h2>دفتر معاملات</h2><small id="count" aria-live="polite"></small></div><button id="new" type="button">＋ ثبت فروش</button></div>
+    <div class="filters"><label>مشتری<select id="customer-filter"></select></label><label>وضعیت پرداخت<select id="status-filter"><option value="">همهٔ وضعیت‌ها</option><option>تسویه‌شده</option><option>پرداخت جزئی</option><option>پرداخت‌نشده</option></select></label></div>
+    <div class="scroll"><table><caption class="sr">فهرست فروش‌ها با مبلغ به تومان</caption><thead><tr><th>روز</th><th>مشتری</th><th>وزن (کیلو)</th><th>فروش (تومان)</th><th>دریافتی</th><th>مانده</th><th>وضعیت</th><th><span class="sr">عملیات</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="empty" hidden>فروشی با این مشخصات ثبت نشده است.</p>
+    <p class="note"><b>اختلاف در فایل اولیه</b> · دریافتی یکشنبهٔ چشمه در جدول ۸ میلیون و در یادداشت فروشنده ۴ میلیون تومان است. مبنای گزارش اولیه، جدول فروش است.</p>
+  </section>
+  <aside class="inquiry"><h2>استعلام قیمت</h2><p>جمعه، آفتاب قیمت ۱٬۰۰۰ کیلوگرم را پرسید. این استعلام به سفارش قطعی تبدیل نشد و در جمع فروش هفته محاسبه نشده است.</p></aside>
+  <footer>داده‌های اولیه تمرینی‌اند. تغییرات در مرورگر همین دستگاه ذخیره می‌شوند.</footer>
+</main>
+<dialog id="editor" aria-labelledby="edit-title">
+  <form id="form"><div class="panel-head"><h2 id="edit-title"></h2><button class="light" type="button" id="close" aria-label="بستن">×</button></div>
+    <label>روز فروش<select id="day"></select></label>
+    <label>نام مشتری<input id="name" maxlength="70" required></label>
+    <label>وزن تحویلی (کیلوگرم)<input id="kg" dir="ltr" inputmode="decimal" required></label>
+    <label>دریافتی (تومان)<input id="received" dir="ltr" inputmode="numeric" required></label>
+    <p id="form-error" class="error" role="alert"></p>
+    <button type="submit">ذخیرهٔ فروش</button>
+  </form>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
